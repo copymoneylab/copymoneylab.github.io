@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CopyMoney Lab 돈복사연구소 | 프랍 트레이더 생존수칙 7계명</title>
+<meta name="description" content="프랍은 수익률 자랑하는 곳이 아니라 생존력을 증명하는 곳. 생존수칙 7계명과 Mubite 니트로 챌린지 안내.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF2F1; --paper:#FFFFFF; --ink:#14211F; --mute:#52625F;
+  --teal:#0E6B61; --hazard:#F5C400; --red:#C8372D; --line:#CBD6D3;
+  --head:"Black Han Sans","Noto Sans KR",sans-serif;
+  --body:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0F1A18; --paper:#172623; --ink:#EAF1EF; --mute:#9DB0AB; --line:#2B3F3B; --teal:#3CC4B2;}
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.7;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--hazard);outline-offset:3px}
+
+/* hero */
+.stripe{height:14px;background:repeating-linear-gradient(-45deg,var(--hazard) 0 18px,#14211F 18px 36px)}
+.hero{padding:56px 0 44px}
+.hero small{display:block;color:var(--mute);font-weight:500;margin-bottom:10px}
+.hero h1{font-family:var(--head);font-weight:400;font-size:clamp(40px,9vw,76px);line-height:1.08;letter-spacing:-.01em}
+.hero p.sub{margin-top:18px;font-size:clamp(17px,3.4vw,21px);max-width:30em}
+.hero .btns{margin-top:26px;display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 22px;border-radius:6px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
+.btn.main{background:var(--hazard);color:#14211F;border-color:#14211F}
+.btn.sub{background:transparent;color:var(--ink)}
+.btn:hover{transform:translateY(-1px)}
+
+h2{font-family:var(--head);font-weight:400;font-size:clamp(28px,6vw,40px);line-height:1.2;margin-bottom:8px}
+.lead{color:var(--mute);margin-bottom:28px}
+section{padding:48px 0;border-top:2px solid var(--ink)}
+
+/* 7 commandments */
+.rules{display:grid;gap:14px}
+.rule{background:var(--paper);border:2px solid var(--ink);border-radius:4px;overflow:hidden}
+.rule header{display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--bg);padding:8px 16px;font-family:var(--head);font-size:18px}
+.rule header i{display:inline-block;width:10px;height:10px;background:var(--hazard);transform:rotate(45deg)}
+.rule .body{padding:16px 18px 18px}
+.rule h3{font-size:clamp(19px,4.4vw,24px);line-height:1.4;margin-bottom:6px}
+.rule p{color:var(--mute)}
+.rule.last header{background:var(--red);color:#fff}
+
+.quote{margin-top:28px;padding:22px 22px;border-left:8px solid var(--hazard);background:var(--paper)}
+.quote b{font-size:clamp(20px,4.6vw,26px);display:block;line-height:1.5}
+.quote span{display:block;margin-top:10px;color:var(--mute)}
+.quote em{display:block;margin-top:14px;font-style:normal;font-weight:700}
+
+/* nitro */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:28px}
+.fact{background:var(--paper);border:2px solid var(--ink);border-radius:4px;padding:16px}
+.fact b{display:block;font-family:var(--head);font-weight:400;font-size:30px;line-height:1.2;color:var(--teal)}
+.fact span{color:var(--mute);font-size:15px}
+
+.flow{list-style:none;display:grid;gap:10px;margin-bottom:32px;counter-reset:s}
+.flow li{counter-increment:s;background:var(--paper);border:2px solid var(--line);border-radius:4px;padding:14px 16px 14px 56px;position:relative}
+.flow li::before{content:counter(s);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700}
+.flow li b{display:block}
+.flow li span{color:var(--mute);font-size:15px}
+
+.calc{background:var(--paper);border:2px solid var(--ink);border-radius:4px;padding:20px;margin-bottom:28px}
+.calc h3{font-size:20px;margin-bottom:12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{font:inherit;font-weight:700;padding:10px 16px;border-radius:6px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.row{border:2px solid var(--line);border-radius:4px;padding:12px 14px}
+.row span{display:block;color:var(--mute);font-size:14px}
+.row b{font-size:22px}
+.note{margin-top:12px;color:var(--mute);font-size:14px}
+
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.box{background:var(--paper);border:2px solid var(--ink);border-radius:4px;padding:18px}
+.box h3{font-size:19px;margin-bottom:8px}
+.box ul{padding-left:18px;color:var(--mute)}
+.box li{margin:4px 0}
+.box.no h3{color:var(--red)}
+.box.ok h3{color:var(--teal)}
+
+
+/* $19.90 highlight */
+.start{background:var(--ink);color:var(--bg);border-top:none}
+.start h2{color:var(--bg)}
+.start .big{font-family:var(--head);font-size:clamp(72px,22vw,170px);line-height:1;color:var(--hazard);margin:6px 0 4px}
+.start .big small{font-size:.28em;color:var(--bg);margin-left:8px}
+.start .pitch{font-size:clamp(18px,4vw,24px);font-weight:700;line-height:1.5;margin-bottom:6px}
+.start .lead{color:#9DB0AB}
+.cmp{display:grid;gap:12px;margin:26px 0 12px}
+.cmp .c{display:grid;grid-template-columns:130px 1fr;gap:12px;align-items:center}
+.cmp .c span{font-size:15px}
+.cmp .bar{height:36px;border-radius:4px;background:#2B3F3B;position:relative;overflow:hidden}
+.cmp .bar i{position:absolute;inset:0 auto 0 0;display:flex;align-items:center;padding:0 10px;font-style:normal;font-weight:700;font-size:15px;white-space:nowrap;background:#52625F;color:#fff}
+.cmp .bar.n i{background:var(--hazard);color:#14211F}
+.start .fine{font-size:13px;color:#9DB0AB;margin-top:8px}
+.pain{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.pain div{border:2px solid #2B3F3B;border-radius:4px;padding:16px}
+.pain b{display:block;margin-bottom:4px;color:var(--hazard)}
+@media (max-width:520px){.cmp .c{grid-template-columns:1fr;gap:4px}}
+
+/* cta */
+.cta{background:var(--ink);color:var(--bg);text-align:center;padding:56px 0;border-top:none}
+.cta h2{margin-bottom:10px}
+.cta p{opacity:.8;margin-bottom:24px}
+footer{padding:28px 0 44px;color:var(--mute);font-size:13px;line-height:1.7}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="stripe" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="wrap">
+    <small>CopyMoney Lab 돈복사연구소</small>
+    <h1>프랍 트레이더<br>생존수칙 7계명</h1>
+    <p class="sub">프랍은 수익률 자랑하는 곳이 아니라 생존력을 증명하는 곳입니다.<br><b>그래서 테스트도 $19.90부터 시작합니다.</b></p>
+    <div class="btns">
+      <a class="btn main" href="#start">$19.90으로 시작하기</a>
+      <a class="btn sub" href="#rules">7계명 보기</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="start" id="start">
+  <div class="wrap">
+    <h2>프랍 테스트, 이제 $19.90로 시작</h2>
+    <div class="big">$19.90<small>(약 3만 원)</small></div>
+    <p class="pitch">먼저 도전하고, 합격했을 때만 나머지를 냅니다.<br>탈락해도 추가 청구는 없습니다.</p>
+    <p class="lead">Mubite 니트로 챌린지 · 계좌 크기 상관없이 시작 비용 동일</p>
+
+    <div class="cmp" aria-label="$100K 계좌 시작 비용 비교">
+      <div class="c"><span>일반 1단계 (Pro)</span><div class="bar"><i style="width:100%">$819 먼저 결제</i></div></div>
+      <div class="c"><span>일반 2단계 (Pro)</span><div class="bar"><i style="width:89%">$729 먼저 결제</i></div></div>
+      <div class="c"><span>니트로</span><div class="bar n"><i style="width:2.5%;padding:0"></i><b style="position:absolute;left:calc(2.5% + 10px);top:50%;transform:translateY(-50%);color:var(--hazard);font-size:15px;white-space:nowrap">$19.90 (막대 길이도 실제 비율)</b></div></div>
+    </div>
+    <p class="fine">$100K 계좌, Mubite 공식 정가 기준. 니트로는 합격 시 잔금 +$641이 추가되어 총 $660.90입니다.</p>
+
+    <div class="pain">
+      <div><b>테스트에서 떨어져 돈 날린 적 있다면</b>실패해도 잃는 돈이 $19.90입니다. 부담 없이 다시 도전할 수 있습니다.</div>
+      <div><b>내 시드로 하다 청산당한 적 있다면</b>내 돈 대신 평가 계좌로 연습하고, 합격한 뒤에 비용을 냅니다.</div>
+    </div>
+  </div>
+</section>
+
+<section id="rules">
+  <div class="wrap">
+    <h2>생존수칙 7계명</h2>
+    <p class="lead">오래 살아남는 사람이 이깁니다.</p>
+
+    <div class="rules">
+      <article class="rule"><header><i></i>제1계명</header><div class="body">
+        <h3>레버리지는 1배부터 시작해라.</h3>
+        <p>배율 높여서 빨리 벌 생각하지 마라. 프랍은 한 방에 부자 되는 게임이 아니라 오래 살아남는 게임이다.</p></div></article>
+
+      <article class="rule"><header><i></i>제2계명</header><div class="body">
+        <h3>포지션은 단일 방향으로 관리해라.</h3>
+        <p>롱 잡고 숏 잡고 정신없이 양쪽으로 싸우지 마라. 네가 무슨 생각으로 진입했는지부터 알고 매매해라.</p></div></article>
+
+      <article class="rule"><header><i></i>제3계명</header><div class="body">
+        <h3>1배 기준 10분할을 습관화해라.</h3>
+        <p>처음부터 풀매수하지 마라. 진입 기회를 나눠라. 단, 10분할이라고 무조건 안전한 건 아니다. 전체 손실 한도부터 정해라.</p></div></article>
+
+      <article class="rule"><header><i></i>제4계명</header><div class="body">
+        <h3>아닌 것 같으면 그냥 튀어라.</h3>
+        <p>손절은 패배가 아니다. 계정 살아 있으면 내일도 기회가 있다. 계정 날아가면 복구 버튼 없다.</p></div></article>
+
+      <article class="rule"><header><i></i>제5계명</header><div class="body">
+        <h3>개인 돈이라고 생각하고 매매해라.</h3>
+        <p>프랍이라고 공짜 돈 아니다. 평가 탈락하면 시간도 돈도 날아간다.</p></div></article>
+
+      <article class="rule"><header><i></i>제6계명</header><div class="body">
+        <h3>시장은 내일도 열린다.</h3>
+        <p>오늘 못 먹었다고 조급해하지 마라. 매일 기회는 생긴다. 억지로 만들려고 하지 마라.</p></div></article>
+
+      <article class="rule last"><header><i></i>제7계명</header><div class="body">
+        <h3>욕심내는 순간 계정이 너를 버린다.</h3>
+        <p>목표 수익 달성했으면 컴퓨터 꺼라. 수익보다 중요한 건 다음 날에도 매매할 수 있는 계정이다.</p></div></article>
+    </div>
+
+    <div class="quote">
+      <b>돈은 내일도 벌 수 있다.<br>그런데 오늘 날린 계정은 내일도 돌아오지 않는다.</b>
+      <span>프랍은 수익률 자랑하는 곳이 아니라 생존력을 증명하는 곳이다.</span>
+      <em>- CopyMoney Lab -</em>
+    </div>
+  </div>
+</section>
+
+<section id="nitro">
+  <div class="wrap">
+    <h2>Mubite 니트로 챌린지</h2>
+    <p class="lead">$19.90으로 시작하고, 합격했을 때만 나머지를 냅니다. 규정은 아래에서 확인하세요.</p>
+
+    <div class="facts">
+      <div class="fact"><b>$19.90</b><span>시작 비용 (계좌 크기 무관)</span></div>
+      <div class="fact"><b>5%</b><span>목표 수익</span></div>
+      <div class="fact"><b>5%</b><span>최대 손실 (시작 잔고 기준 고정)</span></div>
+      <div class="fact"><b>3%</b><span>일일 손실 한도</span></div>
+    </div>
+
+    <h2 style="font-size:26px">진행 순서</h2>
+    <ol class="flow" style="margin-top:12px">
+      <li><b>$19.90 결제 후 시작</b><span>탈락해도 나머지 금액은 청구되지 않음</span></li>
+      <li><b>1단계 평가</b><span>목표 5% 달성 · 최소 거래일 없음 · 기간 무제한 · 포지션 전부 청산해야 인정</span></li>
+      <li><b>합격 후 5일 이내 잔금 결제</b><span>잔금을 내면 펀딩 계좌 오픈</span></li>
+      <li><b>펀딩 계좌 운용</b><span>수익 분배 80%</span></li>
+      <li><b>첫 출금</b><span>첫 거래 후 14일 경과 + 3% 버퍼 초과 수익 필요</span></li>
+    </ol>
+
+    <div class="calc">
+      <h3>계좌 크기별 비용 · 출금 계산</h3>
+      <div class="tabs" role="group" aria-label="계좌 크기 선택" id="tabs"></div>
+      <div class="rows">
+        <div class="row"><span>합격 후 잔금</span><b id="r1"></b></div>
+        <div class="row"><span>총 비용 (참가비 환불 불가)</span><b id="r2"></b></div>
+        <div class="row"><span>목표 수익 5%</span><b id="r3"></b></div>
+        <div class="row"><span>3% 출금 버퍼 (계좌에 유지)</span><b id="r4"></b></div>
+        <div class="row"><span>첫 최소 출금($50)까지 필요한 총수익</span><b id="r5"></b></div>
+      </div>
+      <p class="note">출금 가능 수익 = 총수익 − 3% 버퍼. 그중 80%를 지급받습니다.</p>
+    </div>
+
+    <h2 style="font-size:26px;margin-bottom:12px">출금 규정 한눈에</h2>
+    <div class="two" style="margin-bottom:28px">
+      <div class="box ok"><h3>출금 규정</h3>
+        <ul>
+          <li>이후 출금은 이전 출금 완료일로부터 14일마다</li>
+          <li>최소 출금 $50</li>
+          <li>출금 한도 1회차 2.5% → 6회차 5%</li>
+          <li><b>7회차부터 한도 없음</b></li>
+          <li>한도 초과 수익은 사라지지 않고 이월</li>
+          <li>출금 전 포지션·대기 주문 전부 종료, KYC 필요</li>
+          <li>수령: USDC 또는 은행 송금</li>
+        </ul></div>
+      <div class="box ok"><h3>펀딩 계좌 규정</h3>
+        <ul>
+          <li>필수 수익일 조건 없음 (신규 니트로)</li>
+          <li>펀디드 스코어 20% 미만</li>
+          <li>포지션 한도: 단일 2배 · 누적 3배</li>
+          <li>EA·자동매매, 뉴스, 오버나잇·주말 보유 허용</li>
+          <li>30일간 거래가 없으면 계정 비활성화</li>
+        </ul></div>
+    </div>
+
+    <h2 style="font-size:26px;margin-bottom:12px">이것만은 조심</h2>
+    <div class="two">
+      <div class="box no"><h3>하면 안 되는 것</h3>
+        <ul>
+          <li>옵션·현물·USDC·USD/EUR 페어 거래 (USDT 무기한만)</li>
+          <li>여러 계좌에서 같은 방향·상관 종목 동시 진입</li>
+          <li>계좌끼리 반대 포지션으로 헷징</li>
+          <li>무단 카피트레이딩, 그리드, 틱 스캘핑</li>
+        </ul></div>
+      <div class="box no"><h3>실전 주의</h3>
+        <ul>
+          <li>한 번의 거래 실현 손실은 자본금의 3% 이내 (수수료·슬리피지 포함)</li>
+          <li>손절은 2~2.5% 안쪽으로</li>
+          <li>결제 후 35일 안에 첫 거래</li>
+          <li>단일 포지션은 계좌의 50~60% 미만 권장</li>
+        </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>궁금한 건 상담방에서</h2>
+    <p>니트로 가입 방법과 규정 질문은 텔레그램 상담방에서 안내해 드립니다.</p>
+    <a class="btn main" href="https://t.me/+IjafFOa4gGRhMGZl" target="_blank" rel="noopener">텔레그램 상담방 들어가기</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    본 페이지는 정보 제공용이며 수익을 보장하지 않습니다. 모든 투자 판단과 책임은 본인에게 있습니다.<br>
+    규정과 가격은 변경될 수 있으니 반드시 Mubite 공식 홈페이지와 대시보드에서 최신 내용을 확인하세요.<br>
+    © CopyMoney Lab 돈복사연구소
+  </div>
+</footer>
+
+<script>
+(function(){
+  var plans=[
+    {size:10000,after:81,total:100.90},
+    {size:25000,after:211,total:230.90},
+    {size:50000,after:390,total:409.90},
+    {size:100000,after:641,total:660.90}
+  ];
+  var tabs=document.getElementById('tabs');
+  function usd(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:(n%1?2:0),maximumFractionDigits:2});}
+  function show(i){
+    var p=plans[i];
+    document.getElementById('r1').textContent='+'+usd(p.after);
+    document.getElementById('r2').textContent=usd(p.total);
+    document.getElementById('r3').textContent=usd(p.size*0.05);
+    document.getElementById('r4').textContent=usd(p.size*0.03);
+    document.getElementById('r5').textContent=usd(p.size*0.03+62.5);
+    Array.prototype.forEach.call(tabs.children,function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false');});
+  }
+  plans.forEach(function(p,i){
+    var b=document.createElement('button');
+    b.type='button';b.textContent='$'+(p.size/1000)+'K';
+    b.addEventListener('click',function(){show(i);});
+    tabs.appendChild(b);
+  });
+  show(2);
+})();
+</script>
+</body>
+</html>
